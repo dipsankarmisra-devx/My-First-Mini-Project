@@ -4,11 +4,19 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1e3a8a">
+
+    <meta name="description"
+          content="Student Record Management System using Singly Linked List">
 
     <title>Student Record Management System</title>
 
     <link rel="stylesheet" href="./style.css">
+
     <script src="./script.js" defer></script>
 </head>
 
@@ -17,192 +25,257 @@
     <!-- HEADER -->
     <header class="app-header">
         <div class="container">
+
             <h1>Student Record Management System</h1>
+
             <p class="subtitle">
-                Data Structures Mini Project |
-                Implemented using <strong>Singly Linked List</strong>
+                Using Singly Linked List
             </p>
+
         </div>
     </header>
 
+
+    <!-- MAIN SECTION -->
     <main class="container main-layout">
 
-        <!-- LEFT SECTION -->
-        <section class="card form-section">
+        <!-- LEFT SECTION: STUDENT FORM -->
+        <section class="form-section">
 
-            <h2>Manage Student Node</h2>
+            <div class="card">
 
-            <form id="studentForm">
+                <h2>Student Details</h2>
 
-                <div class="form-group">
-                    <label for="rollNo">Roll Number</label>
-                    <input
-                        type="text"
-                        id="rollNo"
-                        placeholder="Example: 25/CSE/3334"
-                        required
-                    >
+                <form id="studentForm">
+
+                    <!-- ROLL NUMBER -->
+                    <div class="form-group">
+
+                        <label for="rollNo">Roll Number</label>
+
+                        <input
+                            type="text"
+                            id="rollNo"
+                            placeholder="Example: 25/CSE/3334"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- STUDENT NAME -->
+                    <div class="form-group">
+
+                        <label for="studentName">Student Name</label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter student name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+                    <div class="form-group">
+
+                        <label for="department">Department</label>
+
+                        <select id="department" required>
+
+                            <option value="">Select Department</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EE">EE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="IT">IT</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CGPA -->
+                    <div class="form-group">
+
+                        <label for="cgpa">CGPA</label>
+
+                        <input
+                            type="number"
+                            id="cgpa"
+                            placeholder="Enter CGPA (0-10)"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            inputmode="decimal"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- INSERT AND UPDATE BUTTONS -->
+                    <div class="button-group">
+
+                        <button
+                            type="button"
+                            id="insertHeadBtn"
+                            class="btn btn-primary"
+                        >
+                            Insert at Head
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="insertEndBtn"
+                            class="btn btn-secondary"
+                        >
+                            Insert at Tail
+                        </button>
+
+                        <button
+                            type="button"
+                            id="updateBtn"
+                            class="btn btn-warning"
+                            hidden
+                        >
+                            Update Student
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEditBtn"
+                            class="btn btn-light"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <hr class="divider">
+
+
+                <!-- LINKED LIST OPERATIONS -->
+                <div class="list-operations">
+
+                    <h3>Linked List Operations</h3>
+
+                    <div class="op-buttons">
+
+                        <button
+                            type="button"
+                            id="deleteHeadBtn"
+                            class="btn btn-danger"
+                        >
+                            Delete Head
+                        </button>
+
+                        <button
+                            type="button"
+                            id="reverseListBtn"
+                            class="btn btn-warning"
+                        >
+                            Reverse List
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clearListBtn"
+                            class="btn btn-danger-outline"
+                        >
+                            Clear All
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="studentName">Full Name</label>
-                    <input
-                        type="text"
-                        id="studentName"
-                        placeholder="Enter Student Name"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="department">Department</label>
-                    <select id="department" required>
-                        <option value="" disabled selected>
-                            Select Department
-                        </option>
-                        <option value="CSE">CSE</option>
-                        <option value="IT">IT</option>
-                        <option value="ECE">ECE</option>
-                        <option value="EE">EE</option>
-                        <option value="ME">ME</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="cgpa">CGPA (Out of 10)</label>
-                    <input
-                        type="number"
-                        id="cgpa"
-                        placeholder="Enter CGPA"
-                        min="0"
-                        max="10"
-                        step="0.01"
-                        required
-                    >
-                </div>
-
-                <div class="button-group">
-
-                    <button
-                        type="submit"
-                        id="insertEndBtn"
-                        class="btn btn-primary">
-                        Insert at Tail
-                    </button>
-
-                    <button
-                        type="button"
-                        id="insertHeadBtn"
-                        class="btn btn-secondary">
-                        Insert at Head
-                    </button>
-
-                    <button
-                        type="button"
-                        id="updateBtn"
-                        class="btn btn-warning"
-                        hidden>
-                        Update Node
-                    </button>
-
-                    <button
-                        type="button"
-                        id="cancelEditBtn"
-                        class="btn btn-light"
-                        hidden>
-                        Cancel
-                    </button>
-
-                </div>
-
-            </form>
-
-            <hr class="divider">
-
-            <div class="list-operations">
-                <h3>Linked List Operations</h3>
-
-                <div class="op-buttons">
-
-                    <button
-                        type="button"
-                        id="deleteHeadBtn"
-                        class="btn btn-danger-outline">
-                        Delete Head
-                    </button>
-
-                    <button
-                        type="button"
-                        id="reverseListBtn"
-                        class="btn btn-info-outline">
-                        Reverse List
-                    </button>
-
-                    <button
-                        type="button"
-                        id="clearListBtn"
-                        class="btn btn-danger">
-                        Clear All
-                    </button>
-
-                </div>
             </div>
 
         </section>
 
-        <!-- RIGHT SECTION -->
+
+        <!-- RIGHT SECTION: DISPLAY -->
         <section class="display-section">
 
-            <!-- STATUS -->
-            <div id="statusMessage" class="status-banner">
-                Ready. Linked List is empty (HEAD → NULL).
+
+            <!-- STATUS MESSAGE -->
+            <div
+                id="statusMessage"
+                class="status-banner"
+                role="status"
+                aria-live="polite"
+            >
+                Welcome to Student Record Management System!
             </div>
+
 
             <!-- LINKED LIST VISUALIZER -->
             <div class="card">
 
                 <div class="card-header-flex">
-                    <h2>Singly Linked List Memory View</h2>
 
-                    <span id="nodeCountBadge" class="badge">
+                    <h2>Linked List Visualization</h2>
+
+                    <span
+                        id="nodeCountBadge"
+                        class="badge"
+                    >
                         Total Nodes: 0
                     </span>
+
                 </div>
 
-                <div id="linkedListVisualizer" class="linked-list-chain">
-                    <span class="pointer-box head-box">HEAD</span>
-                    <span class="arrow">→</span>
-                    <span class="pointer-box null-box">NULL</span>
+                <div
+                    id="linkedListVisualizer"
+                    class="linked-list-chain"
+                >
                 </div>
 
             </div>
 
-            <!-- STUDENT TABLE -->
-            <div class="card table-card">
+
+            <!-- STUDENT RECORD TABLE -->
+            <div class="card">
 
                 <div class="table-controls">
 
                     <h2>Student Records</h2>
 
+
+                    <!-- SEARCH -->
                     <div class="search-box">
 
                         <input
                             type="text"
                             id="searchInput"
-                            placeholder="Search Roll No or Name"
+                            placeholder="Search by Roll No or Name"
+                            aria-label="Search students"
                         >
 
                         <button
                             type="button"
                             id="searchBtn"
-                            class="btn btn-primary">
+                            class="btn btn-primary"
+                        >
                             Search
                         </button>
 
                         <button
                             type="button"
                             id="resetSearchBtn"
-                            class="btn btn-light">
+                            class="btn btn-light"
+                        >
                             Reset
                         </button>
 
@@ -210,28 +283,45 @@
 
                 </div>
 
+
+                <!-- RESPONSIVE TABLE -->
                 <div class="table-responsive">
 
                     <table id="studentTable">
 
                         <thead>
+
                             <tr>
-                                <th scope="col">Node Index</th>
-                                <th scope="col">Roll No</th>
+
+                                <th scope="col">Index</th>
+
+                                <th scope="col">Roll Number</th>
+
                                 <th scope="col">Name</th>
+
                                 <th scope="col">Department</th>
+
                                 <th scope="col">CGPA</th>
+
                                 <th scope="col">Next Pointer</th>
+
                                 <th scope="col">Actions</th>
+
                             </tr>
+
                         </thead>
 
+
                         <tbody id="studentTableBody">
+
                             <tr class="empty-row">
+
                                 <td colspan="7">
                                     No student records found.
                                 </td>
+
                             </tr>
+
                         </tbody>
 
                     </table>
@@ -244,13 +334,17 @@
 
     </main>
 
+
     <!-- FOOTER -->
     <footer class="app-footer">
+
         <p>
-            2nd Year Data Structures and Algorithms Mini Project
-            | Singly Linked List Implementation
+            Student Record Management System |
+            Data Structures and Algorithms
         </p>
+
     </footer>
 
 </body>
+
 </html>
